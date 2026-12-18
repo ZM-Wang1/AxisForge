@@ -7,7 +7,7 @@ if [[ ! -x "$PYTHON_BIN" ]]; then
     echo "Project Python not found: $PYTHON_BIN. Set PYTHON_BIN to the intended environment." >&2
     exit 1
 fi
-source /opt/ros/humble/setup.bash
+source "/opt/ros/${ROS_DISTRO:-humble}/setup.bash"
 
 # Project environment: roboticstoolbox-python==1.1.1, spatialmath-python==1.1.9,
 # spatialgeometry==1.1.0, numpy==1.26.4, scipy==1.11.4, matplotlib==3.5.1.

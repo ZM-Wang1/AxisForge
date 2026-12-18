@@ -9,7 +9,10 @@ if [[ ! -x "$PYTHON_BIN" ]]; then
     exit 1
 fi
 
-source /opt/ros/humble/setup.bash
+# Humble by default (Docker/README); a sourced distro such as Jazzy is kept.
+source "/opt/ros/${ROS_DISTRO:-humble}/setup.bash"
 cd -- "$PROJECT_DIR"
-# Calling /usr/bin/colcon directly uses its system-Python shebang even in a venv.
-exec "$PYTHON_BIN" /usr/bin/colcon build --base-paths src "$@"
+# Run colcon with the project Python: a system colcon keeps its system-Python shebang
+# even in a venv. A colcon installed into .venv (user-level installs) is used if present.
+COLCON_BIN="$(command -v colcon || echo /usr/bin/colcon)"
+exec "$PYTHON_BIN" "$COLCON_BIN" build --base-paths src "$@"

@@ -7,10 +7,13 @@ src/
 ├── print_control/       # G-code assets, paths, print execution and keyboard control
 ├── extrusion_control/   # Extruder steps/mm and feed-forward extrusion profiles
 ├── axisforge_bringup/   # launch/ and config/, including robot calibration YAML
+├── axisforge_sim/       # Simulated UR trajectory controller and extruder for Isaac Sim
 └── diagnostics/         # Robot and Arduino latency ROS nodes
 models/ur16e/           # Custom UR16e DH and URDF classes for Robotics Toolbox
 firmware/               # Arduino sketches for extrusion and latency measurements
 scripts/                # Setup, build, and launch scripts for ROS 2 and UR16e
+sim/                    # Isaac Sim print cell and native Jazzy setup (sim/README.md)
+tools/                  # Diagnostics, calibration and G-code conversion utilities
 STL/                    # Printable example meshes
 ```
 
@@ -155,6 +158,12 @@ ros2 launch axisforge_bringup ur_master.launch.py \
   config:="$PWD/src/axisforge_bringup/config/ur_master.yaml" \
   file:="$PWD/src/print_control/gcode/job.gcode" dry_run:=true
 ```
+
+### Simulation
+
+[`sim/README.md`](sim/README.md) shows how to run a print job on a simulated UR16e in
+NVIDIA Isaac Sim natively on ROS 2 Jazzy, without Docker or hardware. It also covers
+converting AtomSlicer G-code.
 
 ### Bed probing
 
